@@ -1,0 +1,78 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-color-primary: #e11d24;         /* Canlı Kurumsal Kırmızı */
+  --ifm-color-primary-dark: #c9141b;    /* Biraz daha koyu kırmızı */
+  --ifm-color-primary-darker: #be1117;
+  --ifm-color-primary-darkest: #9d090e;
+  --ifm-color-primary-light: #ea4349;   /* Açık kırmızı */
+  --ifm-color-primary-lighter: #ee565b;
+  --ifm-color-primary-lightest: #f58e92;
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #ff4d52;         /* Koyu arka planda parlayacak tatlı bir kırmızı */
+  --ifm-color-primary-dark: #e11d24;
+  --ifm-color-primary-darker: #c9141b;
+  --ifm-color-primary-darkest: #9d090e;
+  --ifm-color-primary-light: #ff7377;
+  --ifm-color-primary-lighter: #ff8589;
+  --ifm-color-primary-lightest: #ffbdc0;
+}
+
+a:hover {
+  color: #e11d24 !important;
+  text-decoration: underline;
+}
+
+.menu__link:hover,
+.table-of-contents__link:hover {
+  color: #e11d24 !important;
+}
+
+.navbar__brand{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar__logo{
+  margin-right: 12px;
+}
+
+.button_v_V_:hover,
+[class*='collapseSidebarButton']:hover {
+  color: #e11d24 !important;
+  background-color: rgba(225, 29, 36, 0.05) !important;
+}
+
+.hide-sidebar .theme-doc-sidebar-container {
+  display: none !important;
+}
+
+/* Ana sayfada sidebar gizlendiğinde dış kabuğu tam ekran yap ve ortala */
+.hide-sidebar .container {
+  max-width: 100% !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+/* Sola çekiştiren eksi margin kuralını ve sağ boşluğu tamamen sıfırlıyoruz */
+.hide-sidebar .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+}
+
+/* İçerideki sütunun (col) tüm alanı kaplamasını ve alt elemanları ortalamasını sağla */
+.hide-sidebar .col {
+  max-width: 100% !important;
+  flex-basis: 100% !important;
+  padding: 0 !important;
+}
