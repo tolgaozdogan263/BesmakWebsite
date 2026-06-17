@@ -1,0 +1,10 @@
+{
+  "title": {
+    "message": "BESMAK Support",
+    "description": "The title in the navbar"
+  },
+  "item.label.Kılavuzlar": {
+    "message": "Manuals",
+    "description": "Navbar item with label Kılavuzlar"
+  }
+}

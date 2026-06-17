@@ -1,0 +1,125 @@
+---
+displayed_sidebar: tutorialSidebar
+sidebar_position: 1
+---
+
+# BESMAK Video Extensometer User Manual
+
+Welcome to the comprehensive guide for managing test processes with your BESMAK Video Extensometer software.
+
+---
+
+## 1. Start a New Project
+
+When you open the program, you should see the project management interface. To configure a new test project, please follow the steps below:
+
+* **Create a New Project:** Click on "New project" from the main options.
+* **Enter Project Name:** Provide a unique and descriptive name for your project (`Project Name`).
+* **Enter Path:** Choose the target folder path where your project data will be saved (`Project Path`).
+* **Create:** Once all required fields are filled, click the **"Create"** button to initialize the project.
+
+<div style={{textAlign: 'center', margin: '25px 0'}}>
+  <img src="/img/doc1.png" alt="Start a New Project Window" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', maxWidth: '100%'}} />
+  <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Figure 1 - Create New Project Window</p>
+</div>
+
+:::tip Note
+You can use the "Recent" tab to quickly view your previously opened test projects.
+:::
+
+---
+
+## 2. Camera Calibration
+
+Before running any test, we need to calibrate the camera to resolve the optical distortion caused by the camera lens.
+
+### Pre-Calibration Conditions
+
+To perform a successful calibration process, make sure the following conditions are satisfied:
+1. **Grid Alignment:** The grid must be positioned fully within the frame so that all dots are included and completely visible.
+2. **Lighting Conditions:** The lighting condition must be properly adjusted.
+
+<div style={{textAlign: 'center', margin: '25px 0'}}>
+  <img src="/img/doc2.png" alt="Camera Calibration Process" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', maxWidth: '100%'}} />
+  <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Figure 2 - Camera Calibration Window Using Grid Target</p>
+</div>
+
+### Setting Grid Parameters
+
+Once everything is ready, navigate to **File -> Setting** and set the following grid parameters according to the grid target you are using:
+
+* **Calibration Pattern Type:** This is the type of pattern you are using, such as `symmetric_circles`, `Asymmetric_circles`, or `Chessboard`.
+* **Grid Background:** If you are using a circle grid pattern, pay close attention to the grid's background color and choose the correct option.
+* **Pattern Rows & Columns:** Enter the exact number of pattern rows and columns.
+
+:::danger Critical Note
+If chosen incorrectly, the program cannot find the grid, and the calibration process cannot be completed.
+:::
+
+When everything is ready, capture multiple frames and hit the **"Calibrate"** button.
+
+---
+
+## 3. Parameter Settings & Tools
+
+After successfully calibrating the camera, hit the **Edit** button to set the ROI (Region of Interest) and configure other test parameters.
+
+### A) Crop (ROI Definition)
+It is the recommended best practice to crop an ROI to significantly speed up the processing pipeline and enhance performance.
+
+<div style={{textAlign: 'center', margin: '25px 0'}}>
+  <img src="/img/doc3.png" alt="Cropping an ROI" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', maxWidth: '100%'}} />
+  <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Figure 3 - Defining ROI Area via Red Bounding Box</p>
+</div>
+
+### B) Exposure Filter
+Used to visualize overexposed and underexposed points when adjusting lighting setup. Overexposed areas are represented with **Red**, and underexposed areas appear **Blue**.
+
+<div style={{textAlign: 'center', margin: '25px 0'}}>
+  <img src="/img/doc4.png" alt="Exposure Filter Visualization" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', maxWidth: '100%'}} />
+  <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Figure 4 - Exposure Filter for Lighting Calibration</p>
+</div>
+
+### C) Point Selection & ROI Resizing
+Using the single point tool from the bottom panel, you can click on an intent dot and adjust its targeted pixel-bound box size.
+
+<div style={{display: 'flex', justifyContent: 'space-between', gap: '15px', margin: '25px 0'}}>
+  <div style={{flex: 1, textAlign: 'center'}}>
+    <img src="/img/doc5.png" alt="ROI Size 60" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', width: '100%'}} />
+    <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Figure 5 - Selecting Single Point (ROI Size: 60)</p>
+  </div>
+  <div style={{flex: 1, textAlign: 'center'}}>
+    <img src="/img/doc6.png" alt="ROI Size 180" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', width: '100%'}} />
+    <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Figure 6 - Selecting Single Point (ROI Size: 180)</p>
+  </div>
+</div>
+
+### D) Alignment Lines (Line Options)
+Depending on your testing configuration, you can select horizontal, vertical, or free lines to bound your measurement axis.
+
+<div style={{textAlign: 'center', margin: '25px 0'}}>
+  <img src="/img/doc7.png" alt="Horizontal Line Alignment" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', maxWidth: '100%'}} />
+  <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Figure 7 - Horizontal Alignment Line Selection</p>
+</div>
+
+<div style={{display: 'flex', justifyContent: 'space-between', gap: '15px', margin: '25px 0'}}>
+  <div style={{flex: 1, textAlign: 'center'}}>
+    <img src="/img/doc8.png" alt="Vertical Line Alignment" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', width: '100%'}} />
+    <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Figure 8 - Vertical Alignment Line Selection</p>
+  </div>
+  <div style={{flex: 1, textAlign: 'center'}}>
+    <img src="/img/doc9.png" alt="Free Line Selection" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', width: '100%'}} />
+    <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Figure 9 - Free Line Axis Alignment</p>
+  </div>
+</div>
+
+---
+
+## 4. Start Capturing & Live Graph Analysis
+
+After setting all required parameters, start capturing frames to begin tracking data. As the test progresses, the real-time graph at the top-right corner illustrates the change in displacement over time matching the axis movement.
+
+<div style={{textAlign: 'center', margin: '25px 0'}}>
+  <img src="/img/doc10.png" alt="Live Test Results Graph" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', maxWidth: '100%'}} />
+  <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Figure 10 - Live Distance Over Time Displacement Chart</p>
+</div>

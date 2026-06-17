@@ -1,0 +1,125 @@
+---
+displayed_sidebar: tutorialSidebar
+sidebar_position: 1
+---
+
+# BESMAK Video Ekstansometre Kullanım Kılavuzu
+
+BESMAK Video Ekstansometre cihazınız ve yazılımınızla test süreçlerini yönetmek için ihtiyacınız olan tüm adımlara bu sayfadan ulaşabilirsiniz.
+
+---
+
+## 1. Yeni Bir Proje Başlatma
+
+Programı ilk açtığınızda, proje yönetim ekranıyla karşılaşırsınız. Yeni bir test projesi yapılandırmak için aşağıdaki adımları takip edin:
+
+* **Yeni Proje Oluşturun:** Ana menüden "New project" seçeneğine tıklayın.
+* **Proje Adını Girin:** Projenize ayırt edici bir isim verin (`Project Name`).
+* **Kayıt Dizinini Belirleyin:** Proje dosyalarının kaydedileceği klasör yolunu (`Project Path`) seçin.
+* **Oluşturun:** Tüm bilgiler tamamlandıktan sonra **"Create"** butonuna basarak projeyi başlatın.
+
+<div style={{textAlign: 'center', margin: '25px 0'}}>
+  <img src="/img/doc1.png" alt="Yeni Proje Başlatma Ekranı" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', maxWidth: '100%'}} />
+  <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Görsel 1 - Yeni Proje Oluşturma Penceresi</p>
+</div>
+
+:::tip Bilgi
+Daha önce üzerinde çalıştığınız testlere hızlıca dönmek için "Recent" sekmesini kullanabilirsiniz.
+:::
+
+---
+
+## 2. Kamera Kalibrasyonu
+
+Herhangi bir teste başlamadan önce, kameranın lensinden kaynaklanan bozulmaları (distortion) gidermek amacıyla kamera kalibrasyonunun yapılması **zorunludur**.
+
+### Kalibrasyon Öncesi Gerekli Koşullar
+
+Başarılı bir kalibrasyon işlemi için aşağıdaki iki şartın mutlaka sağlanması gerekir:
+1. **Grid Konumu:** Kalibrasyon gridi (noktalı plaka), tüm noktalar eksiksiz ve tamamen görünecek şekilde kamera kadrajının içine düzgünce yerleştirilmelidir.
+2. **Işık Koşulları:** Ortamdaki aydınlatma seviyesi uygun şekilde ayarlanmalıdır.
+
+<div style={{textAlign: 'center', margin: '25px 0'}}>
+  <img src="/img/doc2.png" alt="Kamera Kalibrasyon İşlemi" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', maxWidth: '100%'}} />
+  <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Görsel 2 - Grid Üzerinden Kamera Kalibrasyon Penceresi</p>
+</div>
+
+### Grid Parametrelerinin Ayarlanması
+
+Gerekli ortam sağlandıktan sonra üst menüden **File -> Setting** yolunu takip edin ve kullandığınız plakaya göre şu parametreleri tanımlayın:
+
+* **Calibration Pattern Type (Desen Türü):** Kullandığınız şablonun tipidir; `symmetric_circles`, `Asymmetric_circles` veya `Chessboard` seçilebilir.
+* **Grid Background (Grid Arka Planı):** Daire şablonu kullanıyorsanız arka plan rengine dikkat etmeli ve doğru rengi seçmelisiniz.
+* **Pattern Rows & Columns:** Şablondaki dikey satır (`Pattern rows`) ve dikey sütun (`Pattern Columns`) sayılarını girin.
+
+:::danger Kritik Uyarı
+Eğer bu parametreler yanlış seçilirse, yazılım grid şablonunu algılayamaz ve kalibrasyon işlemi gerçekleştirilemez.
+:::
+
+Her şey hazır olduğunda birden fazla kare yakalayın ve **"Calibrate"** butonuna basın.
+
+---
+
+## 3. Parametre Ayarları ve Araçlar
+
+Kamera kalibrasyonunu tamamladıktan sonra, **Edit** butonuna basarak ROI (İlgi Alanı) ve diğer test paradox/parametrelerini düzenleyebilirsiniz.
+
+### A) Kırpma (Crop - ROI Seçimi)
+İşlem hızını ve yazılım performansını ciddi oranda artırmak için sadece test alanını kırpmanız en iyi pratik olarak önerilir.
+
+<div style={{textAlign: 'center', margin: '25px 0'}}>
+  <img src="/img/doc3.png" alt="ROI Alanı Kırpma" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', maxWidth: '100%'}} />
+  <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Görsel 3 - Kırmızı Çerçeve ile ROI Alanının Belirlenmesi</p>
+</div>
+
+### B) Pozlama Filtresi (Exposure Filter)
+Aydınlatma ayarlarını yaparken aşırı maruz kalan (overexposed) noktalar **Kırmızı**, yetersiz ışık alan (underexposed) noktalar ise **Mavi** renkle gösterilir.
+
+<div style={{textAlign: 'center', margin: '25px 0'}}>
+  <img src="/img/doc4.png" alt="Pozlama Filtresi Görünümü" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', maxWidth: '100%'}} />
+  <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Görsel 4 - Pozlama Filtresi Aktifken Işık Analizi</p>
+</div>
+
+### C) Nokta Seçimi ve ROI Boyutlandırma
+Yazılım alt panelinden single point aracı seçilerek odaklanılacak noktanın piksel bazlı ROI boyutu ayarlanabilir.
+
+<div style={{display: 'flex', justifyContent: 'space-between', gap: '15px', margin: '25px 0'}}>
+  <div style={{flex: 1, textAlign: 'center'}}>
+    <img src="/img/doc5.png" alt="ROI Boyutu 60" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', width: '100%'}} />
+    <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Görsel 5 - Single Point Seçimi (ROI Boyutu: 60)</p>
+  </div>
+  <div style={{flex: 1, textAlign: 'center'}}>
+    <img src="/img/doc6.png" alt="ROI Boyutu 180" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', width: '100%'}} />
+    <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Görsel 6 - Single Point Seçimi (ROI Boyutu: 180)</p>
+  </div>
+</div>
+
+### D) Hizalama Çizgileri (Line Seçenekleri)
+Test türüne göre yatay (horizontal), dikey (vertical) veya serbest (free) çizgiler seçilerek test alanı sınırlandırılabilir.
+
+<div style={{textAlign: 'center', margin: '25px 0'}}>
+  <img src="/img/doc7.png" alt="Yatay Hizalama Çizgisi" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', maxWidth: '100%'}} />
+  <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Görsel 7 - Yatay (Horizontal) Çizgi Hizalaması</p>
+</div>
+
+<div style={{display: 'flex', justifyContent: 'space-between', gap: '15px', margin: '25px 0'}}>
+  <div style={{flex: 1, textAlign: 'center'}}>
+    <img src="/img/doc8.png" alt="Dikey Hizalama Çizgisi" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', width: '100%'}} />
+    <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Görsel 8 - Dikey (Vertical) Çizgi Seçimi</p>
+  </div>
+  <div style={{flex: 1, textAlign: 'center'}}>
+    <img src="/img/doc9.png" alt="Serbest Çizgi Seçimi" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', width: '100%'}} />
+    <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Görsel 9 - Serbest (Free) Çizgi Seçimi</p>
+  </div>
+</div>
+
+---
+
+## 4. Testi Başlatma ve Canlı Grafik (Start Capturing)
+
+Tüm parametre ayarları bittikten sonra veri yakalamayı başlatın. Test başladığında, ekranın sağ üst köşesinde yer alan grafik üzerinden eksen hareketine bağlı olarak yer değiştirme/mesafe verilerini canlı takip edebilirsiniz.
+
+<div style={{textAlign: 'center', margin: '25px 0'}}>
+  <img src="/img/doc10.png" alt="Canlı Test Grafiği" style={{borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', maxWidth: '100%'}} />
+  <p style={{fontStyle: 'italic', color: '#666', marginTop: '8px'}}>Görsel 10 - Gerçek Zamanlı Mesafe-Zaman Değişim Grafiği</p>
+</div>
